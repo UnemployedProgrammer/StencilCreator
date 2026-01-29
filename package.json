@@ -1,29 +1,32 @@
 {
   "name": "stencil-creator",
   "version": "1.0.0",
-  "description": "Generate stencils and export as STL for 3D printing </br> Check it out at: [coltonmaring.com/stencil](https://coltonmaring.com/stencil.html) </br>",
-  "main": "stencil.js",
+  "description": "Generate stencils and export as §MF for 3D printing </br> Check it out at: [github.com/UnemployedProgrammer/StencilCreator](https://github.com/UnemployedProgrammer/StencilCreator) </br>",
+  "main": "js/main.js",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "deploy": "gh-pages -d dist",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/colemaring/Stencil-Creator.git"
+    "url": "git+https://github.com/UnemployedProgrammer/StencilCreator.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/colemaring/Stencil-Creator/issues"
+    "url": "https://github.com/UnemployedProgrammer/StencilCreator/issues"
   },
-  "homepage": "https://github.com/colemaring/Stencil-Creator#readme",
+  "homepage": "https://github.com/UnemployedProgrammer/StencilCreator#readme",
   "dependencies": {
     "three": "^0.182.0",
     "three-3mf-exporter": "^45.0.0",
     "three-csg-ts": "^3.2.0"
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "vite": "^7.3.1"
   }
 }
