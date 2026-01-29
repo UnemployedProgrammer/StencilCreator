@@ -4,7 +4,7 @@
 Generate stencils and export as 3MF for 3D printing or download as OBJ/STL for visualization</br>
 Start generating stencils now: [Open Stencil Creator](https://unemployedprogrammer.github.io/StencilCreator/)  </br>
 
-License: [GPL-3.0-only]()
+License: [GPL-3.0-only](./LICENSE)
 
 ![Desktop View](./desktop_view.png)
 Desktop View
