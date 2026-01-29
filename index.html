@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stencil Creator for 3D Printing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/materialguide.js"></script>
+</head>
+
+<body>
+  <div id="mainContainer">
+    <main id="rightSide">
+      <canvas class="webgl"></canvas>
+    </main>
+
+    <aside id="leftSide">
+      <div id="controlsWrapper">
+        <header class="app-header">
+          <h1>Stencil Creator</h1>
+        </header>
+
+        <section class="control-group">
+          <h2 class="headerFont">Text Options</h2>
+          <div class="input-stack">
+            <input type="text" value="SampleText" id="textbox" placeholder="Stencil Text">
+
+            <select id="fontSelection">
+            </select>
+
+            <div class="slider-row">
+              <label class="descFont" for="fontSlider">Font Size (mm)</label>
+              <input type="number" id="fontSlider" value="40" min="6" max="60">
+            </div>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2 class="headerFont">Position</h2>
+          <div class="input-grid">
+            <div class="inputRow">
+              <label for="textPosX" class="descFont">X Offset</label>
+              <input type="number" id="textPosX" value="0">
+            </div>
+            <div class="inputRow">
+              <label for="textPosY" class="descFont">Y Offset</label>
+              <input type="number" id="textPosY" value="0">
+            </div>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2 class="headerFont">Backplate Dimensions</h2>
+          <div class="input-grid">
+            <div class="inputRow">
+              <label class="descFont">Length (X)</label>
+              <input type="number" id="backPlateX" value="100">
+            </div>
+            <div class="inputRow">
+              <label class="descFont">Width (Y)</label>
+              <input type="number" id="backPlateY" value="40">
+            </div>
+            <div class="inputRow">
+              <label class="descFont">Height (Z)</label>
+              <input type="number" id="backPlateZ" value="2" step="0.5">
+            </div>
+          </div>
+
+          <div class="accuracy-disclaimer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span><strong>Note:</strong> Generated dimensions may vary slightly depending on multiple factors. Always
+              re-measure and verify dimensions in your <strong>Slicer software</strong> before printing.</span>
+          </div>
+        </section>
+
+        <section class="control-group filament-guide">
+          <div class="dialog-header">
+            <div class="icon-circle material-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <h2 class="headerFont">Material Guide</h2>
+          </div>
+
+          <div class="input-stack">
+            <div class="inputRow">
+              <label class="descFont">Intended Use</label>
+              <select id="materialUsage">
+                <option value="pla">General Purpose (PLA)</option>
+                <option value="petg" selected>Spray Painting (PETG)</option>
+                <option value="tpu">Flexible/Curved (TPU)</option>
+                <option value="abs">Industrial/High Temp (ABS)</option>
+              </select>
+            </div>
+
+            <div id="materialHint" class="hint-box">
+              <strong>Recommendation:</strong> PETG is ideal for spray paint stencils. It is chemically resistant to
+              many paints and flexible enough to sit flush against surfaces.
+            </div>
+
+            <div class="disclaimer-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span><strong>Disclaimer:</strong> This is a general guide. Please conduct your own research regarding
+                material safety and printer compatibility before use.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="exportButtons">
+          <button id="autoGen" class="btn-secondary">Auto Complete</button>
+          <div class="button-grid">
+            <button id="export3MFButton" class="btn-primary">Export 3MF (Print)</button>
+            <button id="exportButton" class="btn-outline">Export STL (Visual Only)</button>
+            <button id="exportOBJButton" class="btn-outline">Export OBJ (Visual Only)</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+
+</html>
